@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Activity Monitoring System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 30px 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            background: #2563eb;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .status {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 18px;
+            color: #1f2937;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Student Activity Monitoring System</h1>
+
+        <div class="btn-group">
+            <button id="loginBtn">Login</button>
+            <button id="assignBtn">Assign</button>
+            <button id="logoutBtn">Logout</button>
+            <button id="exitBtn">Exit</button>
+        </div>
+
+        <div id="status" class="status">Waiting for activity...</div>
+    </div>
+
+    <script>
+        const statusBox = document.getElementById('status');
+
+        const events = {
+            login: 'Student logged successfully',
+            assign: 'Assignment submitted',
+            logout: 'Student logged out',
+            exit: 'Existing application'
+        };
+
+        function triggerEvent(eventName) {
+            const message = events[eventName];
+            statusBox.textContent = message;
+            console.log(message);
+        }
+
+        document.getElementById('loginBtn').addEventListener('click', function () {
+            triggerEvent('login');
+        });
+
+        document.getElementById('assignBtn').addEventListener('click', function () {
+            triggerEvent('assign');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function () {
+            triggerEvent('logout');
+        });
+
+        document.getElementById('exitBtn').addEventListener('click', function () {
+            triggerEvent('exit');
+        });
+    </script>
+</body>
+</html>

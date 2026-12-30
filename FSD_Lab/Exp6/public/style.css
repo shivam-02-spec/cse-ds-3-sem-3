@@ -1,0 +1,14 @@
+body {
+  max-width: 700px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: white;
+  background-color: #1a1a1a;
+}
+
+nav a {
+  margin-right: 12px;
+  color: #8ab4f8;
+}
